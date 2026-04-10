@@ -56,48 +56,54 @@ function DateCard({ entry, index }: { entry: DateEntry; index: number }) {
       animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
       transition={{ duration: 0.6, delay: index * 0.1, ease: 'easeOut' }}
       className="relative"
+      style={{ zIndex: hovered ? 20 : 1 }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      {/* Base card */}
-      <div
+      <motion.div
+        animate={hovered ? { scale: 1.18 } : { scale: 1 }}
+        transition={{ type: 'spring', stiffness: 260, damping: 22 }}
         className={`
-          relative overflow-hidden rounded-xl border cursor-default select-none transition-all duration-300
+          relative overflow-hidden rounded-xl border cursor-default select-none shadow-lg
           ${hovered
-            ? 'border-primary/60 shadow-lg shadow-primary/20 bg-primary/10'
+            ? 'border-primary/60 shadow-primary/25 bg-background'
             : 'border-white/8 bg-card/30 backdrop-blur-sm'
           }
         `}
       >
-        <div className="p-5 md:p-6 flex flex-col items-center text-center gap-3">
-          <div className={`transition-colors duration-300 ${hovered ? 'text-secondary-foreground' : 'text-muted-foreground/50'}`}>
-            <Heart className={`w-4 h-4 mx-auto mb-2 transition-all duration-300 ${hovered ? 'fill-primary/70 text-primary scale-125' : ''}`} />
-          </div>
-          <span className={`font-serif text-lg md:text-xl font-medium transition-colors duration-300 ${hovered ? 'text-primary-foreground' : 'text-muted-foreground'}`}>
+        {/* Resting state */}
+        <motion.div
+          animate={{ opacity: hovered ? 0 : 1 }}
+          transition={{ duration: 0.15 }}
+          className="p-5 md:p-6 flex flex-col items-center text-center gap-3"
+        >
+          <Heart className="w-4 h-4 mx-auto mb-1 text-muted-foreground/40" />
+          <span className="font-serif text-lg md:text-xl font-medium text-muted-foreground">
             {entry.date}
           </span>
-        </div>
+        </motion.div>
 
-        {/* Hover overlay */}
+        {/* Hover overlay — text scales up naturally with the card */}
         <AnimatePresence>
           {hovered && (
             <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 8 }}
-              transition={{ duration: 0.2 }}
-              className="absolute inset-0 flex flex-col items-center justify-center p-4 md:p-5 bg-background/95 backdrop-blur-md rounded-xl"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 md:p-5 bg-background/97 backdrop-blur-md rounded-xl"
             >
-              <h3 className="font-serif text-sm md:text-base text-secondary-foreground mb-2 text-center leading-snug">
+              <Heart className="w-5 h-5 fill-primary/70 text-primary mb-1" />
+              <h3 className="font-serif text-base md:text-lg text-secondary-foreground text-center leading-snug">
                 {entry.title}
               </h3>
-              <p className="text-xs md:text-sm text-muted-foreground font-light text-center leading-relaxed">
+              <p className="text-sm md:text-sm text-muted-foreground font-light text-center leading-relaxed">
                 {entry.description}
               </p>
             </motion.div>
           )}
         </AnimatePresence>
-      </div>
+      </motion.div>
     </motion.div>
   );
 }
@@ -114,14 +120,24 @@ function NewDateCard({ visible }: { visible: boolean }) {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4, type: 'spring', stiffness: 200, damping: 20 }}
           className="relative"
+          style={{ zIndex: hovered ? 20 : 1 }}
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={() => setHovered(false)}
         >
-          <div className="relative overflow-hidden rounded-xl border border-primary/80 bg-primary/15 backdrop-blur-sm shadow-xl shadow-primary/30 cursor-default select-none">
+          <motion.div
+            animate={hovered ? { scale: 1.18 } : { scale: 1 }}
+            transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+            className="relative overflow-hidden rounded-xl border border-primary/80 bg-primary/15 backdrop-blur-sm shadow-xl shadow-primary/30 cursor-default select-none"
+          >
             {/* Glow ring */}
             <div className="absolute inset-0 rounded-xl bg-primary/10 animate-pulse" />
 
-            <div className="relative p-5 md:p-6 flex flex-col items-center text-center gap-3">
+            {/* Resting state */}
+            <motion.div
+              animate={{ opacity: hovered ? 0 : 1 }}
+              transition={{ duration: 0.15 }}
+              className="relative p-5 md:p-6 flex flex-col items-center text-center gap-3"
+            >
               <motion.div
                 animate={{ scale: [1, 1.2, 1] }}
                 transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
@@ -131,29 +147,29 @@ function NewDateCard({ visible }: { visible: boolean }) {
               <span className="font-serif text-lg md:text-xl font-medium text-primary-foreground">
                 {today}
               </span>
-            </div>
+            </motion.div>
 
             {/* Hover overlay */}
             <AnimatePresence>
               {hovered && (
                 <motion.div
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 8 }}
-                  transition={{ duration: 0.2 }}
-                  className="absolute inset-0 flex flex-col items-center justify-center p-4 md:p-5 bg-background/95 backdrop-blur-md rounded-xl"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.18 }}
+                  className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 md:p-5 bg-background/97 backdrop-blur-md rounded-xl"
                 >
-                  <Heart className="w-5 h-5 fill-primary text-primary mb-2" />
-                  <h3 className="font-serif text-sm md:text-base text-secondary-foreground mb-2 text-center leading-snug">
+                  <Heart className="w-5 h-5 fill-primary text-primary mb-1" />
+                  <h3 className="font-serif text-base md:text-lg text-secondary-foreground text-center leading-snug">
                     O dia em que ela disse sim
                   </h3>
-                  <p className="text-xs md:text-sm text-muted-foreground font-light text-center leading-relaxed">
+                  <p className="text-sm text-muted-foreground font-light text-center leading-relaxed">
                     O início de tudo o que ainda vamos viver juntos.
                   </p>
                 </motion.div>
               )}
             </AnimatePresence>
-          </div>
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>
