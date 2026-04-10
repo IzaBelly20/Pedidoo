@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform, useInView } from 'framer-motion';
 import { Proposal } from '@/components/Proposal';
+import { Memorial } from '@/components/Memorial';
 
 function FadeIn({ children, delay = 0 }: { children: React.ReactNode, delay?: number }) {
   const ref = useRef(null);
@@ -123,6 +124,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Memorial de Datas */}
+      <Memorial />
 
       {/* Chapter 3: The Promise */}
       <section className="py-32 md:py-48 px-6 relative z-10 max-w-3xl mx-auto text-center">
