@@ -133,7 +133,7 @@ export function Intro({ audioRef, onComplete, onStart }: IntroProps) {
                   className="h-full bg-white/70 rounded-full"
                   initial={{ width: '0%' }}
                   animate={{ width: '100%' }}
-                  transition={{ duration: 99, ease: 'linear' }}
+                  transition={{ duration: 30, ease: 'linear' }}
                 />
               )}
             </div>
