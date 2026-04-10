@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useRef, useState } from 'react';
 import { motion, useScroll, useTransform, useInView } from 'framer-motion';
 import { Proposal } from '@/components/Proposal';
 import { Memorial } from '@/components/Memorial';
@@ -20,13 +20,14 @@ function FadeIn({ children, delay = 0 }: { children: React.ReactNode, delay?: nu
 }
 
 export default function Home() {
+  const [accepted, setAccepted] = useState(false);
   const { scrollYProgress } = useScroll();
   const opacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
   const scale = useTransform(scrollYProgress, [0, 0.2], [1, 1.05]);
 
   return (
     <main className="min-h-screen bg-background overflow-hidden relative selection:bg-primary/30 selection:text-primary-foreground">
-      
+
       {/* Background ambient elements */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[100px] animate-float-slow"></div>
@@ -35,14 +36,14 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
-        <motion.div 
+        <motion.div
           className="absolute inset-0 z-0"
           style={{ opacity, scale }}
         >
           <div className="absolute inset-0 bg-background/60 glow-overlay z-10"></div>
-          <img 
-            src="/hero.png" 
-            alt="Romantic night sky" 
+          <img
+            src="/hero.png"
+            alt="Romantic night sky"
             className="w-full h-full object-cover object-center"
           />
         </motion.div>
@@ -55,7 +56,7 @@ export default function Home() {
           >
             <p className="text-secondary-foreground font-light tracking-[0.2em] uppercase text-sm mb-6">Para você</p>
             <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif text-gradient-rose leading-tight">
-              Um momento <br/> no tempo
+              Um momento <br /> no tempo
             </h1>
           </motion.div>
 
@@ -126,7 +127,9 @@ export default function Home() {
       </section>
 
       {/* Memorial de Datas */}
-      <Memorial />
+      <div id="memorial-section">
+        <Memorial accepted={accepted} />
+      </div>
 
       {/* Chapter 3: The Promise */}
       <section className="py-32 md:py-48 px-6 relative z-10 max-w-3xl mx-auto text-center">
@@ -142,7 +145,7 @@ export default function Home() {
 
       {/* Chapter 4: The Question */}
       <section className="py-32 md:py-48 px-6 relative z-10">
-        <Proposal />
+        <Proposal onAccepted={() => setAccepted(true)} />
       </section>
 
       {/* Footer spacing */}
