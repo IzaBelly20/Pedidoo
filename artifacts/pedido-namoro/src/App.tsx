@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
+import { MusicPlayer } from "@/components/MusicPlayer";
 import Home from "@/pages/Home";
 
 const queryClient = new QueryClient();
@@ -23,6 +24,7 @@ function App() {
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
           <Router />
         </WouterRouter>
+        <MusicPlayer />
         <Toaster />
       </TooltipProvider>
     </QueryClientProvider>
