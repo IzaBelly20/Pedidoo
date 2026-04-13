@@ -11,3 +11,9 @@ id = "mJwyKRcLfNNqoUPtqJlXe"
 uri = "file://pedido-namoro-src.tar.gz"
 type = "unspecified"
 title = "Código fonte - Pedido de Namoro"
+
+[[outputs]]
+id = "XzlDCacbuuQW--HKQ6jkL"
+uri = "file://pedido-namoro-js.tar.gz"
+type = "unspecified"
+title = "Código fonte JavaScript - Pedido de Namoro"
