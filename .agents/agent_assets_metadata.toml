@@ -1,8 +1,13 @@
 uploads = []
-outputs = []
 
 [[generated]]
 id = "tHPfQUChib_yq6V_b004F"
 uri = "file://artifacts/pedido-namoro/public/hero.png"
 type = "image"
 title = "Romantic couple silhouette under night sky"
+
+[[outputs]]
+id = "mJwyKRcLfNNqoUPtqJlXe"
+uri = "file://pedido-namoro-src.tar.gz"
+type = "unspecified"
+title = "Código fonte - Pedido de Namoro"
