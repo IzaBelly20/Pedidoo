@@ -2,15 +2,9 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { VolumeX, Volume2 } from 'lucide-react';
 
-interface MusicPlayerProps {
-  audioRef: React.RefObject<HTMLAudioElement | null>;
-  autoStarted: boolean; // true once intro triggered play
-}
-
-export function MusicPlayer({ audioRef, autoStarted }: MusicPlayerProps) {
+export function MusicPlayer({ audioRef, autoStarted }) {
   const [playing, setPlaying] = useState(false);
 
-  // Sync state when intro auto-starts the audio
   useEffect(() => {
     if (autoStarted) setPlaying(true);
   }, [autoStarted]);

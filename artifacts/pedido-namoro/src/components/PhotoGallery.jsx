@@ -2,7 +2,6 @@ import { useRef, useState } from 'react';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
 import { Heart } from 'lucide-react';
 
-// Substitua os src das imagens pelas fotos reais de vocês
 const photos = [
   {
     src: "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?q=80&w=800&auto=format&fit=crop",
@@ -26,13 +25,7 @@ const photos = [
   },
 ];
 
-function PolaroidPhoto({
-  photo,
-  index,
-}: {
-  photo: (typeof photos)[0];
-  index: number;
-}) {
+function PolaroidPhoto({ photo, index }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
 
@@ -64,11 +57,7 @@ function PolaroidPhoto({
   );
 }
 
-interface PhotoGalleryProps {
-  onReady: () => void;
-}
-
-export function PhotoGallery({ onReady }: PhotoGalleryProps) {
+export function PhotoGallery({ onReady }) {
   const titleRef = useRef(null);
   const isTitleInView = useInView(titleRef, { once: true, margin: '-80px' });
 
@@ -86,7 +75,6 @@ export function PhotoGallery({ onReady }: PhotoGalleryProps) {
     <section className="py-32 md:py-48 px-6 relative z-10">
       <div className="max-w-4xl mx-auto">
 
-        {/* Title */}
         <motion.div
           ref={titleRef}
           initial={{ opacity: 0, y: 30 }}
@@ -103,14 +91,12 @@ export function PhotoGallery({ onReady }: PhotoGalleryProps) {
           <div className="w-16 h-[1px] bg-primary/40 mx-auto mt-8" />
         </motion.div>
 
-        {/* Polaroid grid */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 mb-28 items-start">
           {photos.map((photo, index) => (
             <PolaroidPhoto key={index} photo={photo} index={index} />
           ))}
         </div>
 
-        {/* "Preciso te perguntar uma coisa" */}
         <div ref={ctaRef} className="text-center flex flex-col items-center gap-10">
           <motion.div
             initial={{ opacity: 0, y: 24 }}

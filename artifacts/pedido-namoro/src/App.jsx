@@ -23,7 +23,7 @@ function Router() {
 }
 
 export default function App() {
-  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const audioRef = useRef(null);
   const [introComplete, setIntroComplete] = useState(false);
   const [audioStarted, setAudioStarted] = useState(false);
 
@@ -49,7 +49,6 @@ export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        {/* Intro overlay — rendered on top of everything */}
         <AnimatePresence>
           {!introComplete && (
             <Intro
@@ -60,7 +59,6 @@ export default function App() {
           )}
         </AnimatePresence>
 
-        {/* Main app */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: introComplete ? 1 : 0 }}
@@ -71,7 +69,6 @@ export default function App() {
           </WouterRouter>
         </motion.div>
 
-        {/* Floating music player — only shown after intro */}
         {introComplete && (
           <MusicPlayer audioRef={audioRef} autoStarted={audioStarted} />
         )}

@@ -4,7 +4,7 @@ import { Proposal } from '@/components/Proposal';
 import { Memorial } from '@/components/Memorial';
 import { PhotoGallery } from '@/components/PhotoGallery';
 
-function FadeIn({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
+function FadeIn({ children, delay = 0 }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
 
@@ -28,7 +28,7 @@ export default function Home() {
   const opacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
   const scale = useTransform(scrollYProgress, [0, 0.2], [1, 1.05]);
 
-  const proposalRef = useRef<HTMLDivElement>(null);
+  const proposalRef = useRef(null);
 
   const handleReady = () => {
     setReady(true);
@@ -40,7 +40,6 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-background overflow-hidden relative selection:bg-primary/30 selection:text-primary-foreground">
 
-      {/* Background ambient elements */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[100px] animate-float-slow" />
         <div className="absolute bottom-1/4 right-1/4 w-[30rem] h-[30rem] bg-secondary/10 rounded-full blur-[120px] animate-float" />
@@ -156,7 +155,6 @@ export default function Home() {
               transition={{ duration: 1, ease: 'easeOut' }}
               className="py-32 md:py-48 px-6 relative z-10"
             >
-              {/* The promise */}
               <div className="max-w-3xl mx-auto text-center mb-24">
                 <FadeIn>
                   <p className="text-2xl md:text-4xl font-serif text-primary-foreground leading-relaxed italic">
@@ -167,7 +165,6 @@ export default function Home() {
                 </FadeIn>
               </div>
 
-              {/* The proposal */}
               <Proposal onAccepted={() => setAccepted(true)} />
             </motion.section>
           )}

@@ -2,8 +2,6 @@ import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Heart } from 'lucide-react';
 
-// Substitua os src pelos seus vídeos reais (coloque em public/ e use "/seu-video.mp4")
-// Por enquanto usando vídeos românticos genéricos do Pixabay (CC0)
 const videos = [
   {
     src: "https://cdn.pixabay.com/video/2016/09/09/5373-183019153_large.mp4",
@@ -19,20 +17,8 @@ const videos = [
   },
 ];
 
-interface IntroProps {
-  audioRef: React.RefObject<HTMLAudioElement | null>;
-  onComplete: () => void;
-  onStart?: () => void;
-}
-
-function VideoSlide({
-  video,
-  onEnded,
-}: {
-  video: (typeof videos)[0];
-  onEnded: () => void;
-}) {
-  const videoRef = useRef<HTMLVideoElement>(null);
+function VideoSlide({ video, onEnded }) {
+  const videoRef = useRef(null);
 
   useEffect(() => {
     const el = videoRef.current;
@@ -56,10 +42,8 @@ function VideoSlide({
         playsInline
         onEnded={onEnded}
       />
-      {/* Overlay */}
       <div className="absolute inset-0 bg-black/35" />
 
-      {/* Label */}
       <motion.div
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
@@ -75,8 +59,8 @@ function VideoSlide({
   );
 }
 
-export function Intro({ audioRef, onComplete, onStart }: IntroProps) {
-  const [phase, setPhase] = useState<'idle' | 'videos' | 'outro'>('idle');
+export function Intro({ audioRef, onComplete, onStart }) {
+  const [phase, setPhase] = useState('idle');
   const [currentVideo, setCurrentVideo] = useState(0);
 
   const handleStart = () => {
@@ -106,7 +90,6 @@ export function Intro({ audioRef, onComplete, onStart }: IntroProps) {
       animate={phase === 'outro' ? { opacity: 0 } : { opacity: 1 }}
       transition={{ duration: 1.8, ease: 'easeInOut' }}
     >
-      {/* Video slides */}
       <AnimatePresence mode="wait">
         {phase === 'videos' && (
           <VideoSlide
@@ -117,7 +100,6 @@ export function Intro({ audioRef, onComplete, onStart }: IntroProps) {
         )}
       </AnimatePresence>
 
-      {/* Progress bar */}
       {phase === 'videos' && (
         <div className="absolute bottom-6 left-0 right-0 flex justify-center gap-2 z-10">
           {videos.map((_, i) => (
@@ -141,7 +123,6 @@ export function Intro({ audioRef, onComplete, onStart }: IntroProps) {
         </div>
       )}
 
-      {/* Idle — tap to start */}
       <AnimatePresence>
         {phase === 'idle' && (
           <motion.div

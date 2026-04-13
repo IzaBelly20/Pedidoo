@@ -2,13 +2,7 @@ import { useRef, useState } from 'react';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
 import { Heart } from 'lucide-react';
 
-interface DateEntry {
-  date: string;
-  title: string;
-  description: string;
-}
-
-const dates: DateEntry[] = [
+const dates = [
   {
     date: "DD/MM/AAAA",
     title: "O nosso primeiro encontro",
@@ -44,7 +38,7 @@ function getTodayFormatted() {
   return `${day}/${month}/${year}`;
 }
 
-function DateCard({ entry, index }: { entry: DateEntry; index: number }) {
+function DateCard({ entry, index }) {
   const [hovered, setHovered] = useState(false);
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-60px' });
@@ -71,7 +65,6 @@ function DateCard({ entry, index }: { entry: DateEntry; index: number }) {
           }
         `}
       >
-        {/* Resting state */}
         <motion.div
           animate={{ opacity: hovered ? 0 : 1 }}
           transition={{ duration: 0.15 }}
@@ -83,7 +76,6 @@ function DateCard({ entry, index }: { entry: DateEntry; index: number }) {
           </span>
         </motion.div>
 
-        {/* Hover overlay — text scales up naturally with the card */}
         <AnimatePresence>
           {hovered && (
             <motion.div
@@ -108,7 +100,7 @@ function DateCard({ entry, index }: { entry: DateEntry; index: number }) {
   );
 }
 
-function NewDateCard({ visible }: { visible: boolean }) {
+function NewDateCard({ visible }) {
   const [hovered, setHovered] = useState(false);
   const today = getTodayFormatted();
 
@@ -129,10 +121,8 @@ function NewDateCard({ visible }: { visible: boolean }) {
             transition={{ type: 'spring', stiffness: 260, damping: 22 }}
             className="relative overflow-hidden rounded-xl border border-primary/80 bg-primary/15 backdrop-blur-sm shadow-xl shadow-primary/30 cursor-default select-none"
           >
-            {/* Glow ring */}
             <div className="absolute inset-0 rounded-xl bg-primary/10 animate-pulse" />
 
-            {/* Resting state */}
             <motion.div
               animate={{ opacity: hovered ? 0 : 1 }}
               transition={{ duration: 0.15 }}
@@ -149,7 +139,6 @@ function NewDateCard({ visible }: { visible: boolean }) {
               </span>
             </motion.div>
 
-            {/* Hover overlay */}
             <AnimatePresence>
               {hovered && (
                 <motion.div
@@ -176,18 +165,16 @@ function NewDateCard({ visible }: { visible: boolean }) {
   );
 }
 
-export function Memorial({ accepted }: { accepted: boolean }) {
+export function Memorial({ accepted }) {
   const titleRef = useRef(null);
   const isTitleInView = useInView(titleRef, { once: true, margin: '-80px' });
 
   const bannerRef = useRef(null);
-  const isBannerInView = useInView(bannerRef, { once: true, margin: '-60px' });
 
   return (
     <section className="py-32 md:py-40 px-6 relative z-10">
       <div className="max-w-3xl mx-auto">
 
-        {/* Title */}
         <motion.div
           ref={titleRef}
           initial={{ opacity: 0, y: 30 }}
@@ -207,7 +194,6 @@ export function Memorial({ accepted }: { accepted: boolean }) {
           <div className="w-16 h-[1px] bg-primary/40 mx-auto mt-8" />
         </motion.div>
 
-        {/* Grid of dates */}
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 md:gap-5">
           {dates.map((entry, index) => (
             <DateCard key={index} entry={entry} index={index} />
@@ -215,7 +201,6 @@ export function Memorial({ accepted }: { accepted: boolean }) {
           <NewDateCard visible={accepted} />
         </div>
 
-        {/* Update banner — appears after acceptance */}
         <AnimatePresence>
           {accepted && (
             <motion.div
